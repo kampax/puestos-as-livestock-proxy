@@ -8,7 +8,7 @@ This project analyzes the relationship between livestock settlements (*puestos* 
 
 ## Article Reference
 
-**Title:** Mapping livestock settlements in the Argentine Puna: a way to obtain quality spatialized data on livestock use  
+**Title:** High-altitude pastoralism in the Argentine Puna: mapping livestock settlements as spatial proxies for extensive livestock use  
 
 **Year:** 2025
 
