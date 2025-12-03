@@ -98,7 +98,7 @@ The analysis workflow is organized in three sequential R scripts and one Google 
 If you use this code or data, please cite:
 
 ```
-Casagranda, E. (2025). High-altitude pastoralism in the Argentine Puna: mapping livestock settlements as spatial proxies for extensive livestock use. In preparation.
+Casagranda et al. (2025). High-altitude pastoralism in the Argentine Puna: mapping livestock settlements as spatial proxies for extensive livestock use. In preparation.
 ```
 
 
