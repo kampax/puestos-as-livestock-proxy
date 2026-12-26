@@ -1,104 +1,69 @@
 # Puestos as Livestock Proxy
 
-Repository for the spatial modeling of extensive livestock distribution in the Argentine Puna highlands, using temporary pastoral settlements (*puestos*) as a key spatial proxy.
+Data and code for mapping pastoral infrastructure associated with *puestos* (corrals and dwellings) in the Argentine Puna, and for evaluating its use as a spatial proxy for extensive livestock distribution.
 
-## Overview
+## Terminology
 
-This project analyzes the relationship between livestock settlements (*puestos* and *corrales*) and livestock distribution and population in the Argentine Puna. The analysis combines spatial data, environmental variables, and census information to model livestock distribution patterns and validate the use of *puestos* as reliable indicators of livestock presence.
+- ***Puestos***: rural locations around which extensive pastoral activities are organized.
+- **Pastoral infrastructure**: the physical structures associated with them (corrals and dwellings).
+- **Mapped infrastructure features**: the individual georeferenced records counted in the analyses (n = 17,472).
 
-## Article Reference
+## Reproducing the analysis
 
-**Title:** High-altitude pastoralism in the Argentine Puna: mapping livestock settlements as spatial proxies for extensive livestock use  
+Requires R 4.5 and Python 3.12. Paths are relative to the repository, so scripts run from any directory.
 
-**Year:** 2025
-
-## Project Structure
-
-### Main Scripts
-
-The analysis workflow is organized in three sequential R scripts and one Google Earth Engine (GEE) script for data extraction:
-
-#### 1) Puestos_Livestock_Relationship.R
-
-**Purpose:** Analyzes the statistical relationship between *puestos* locations and livestock and population.
-
-**Key analyses:**
-- Linear regression between number of *puestos* and livestock census data at departmental level
-- Relationship between *puestos* and population data at sub-watershed level
-- Summary statistics and descriptive analysis of livestock distribution
-- Diagnostic tests for model validation (normality, homoscedasticity, independence)
-
-**Main findings:** Demonstrates significant positive correlation between *puestos* density and livestock counts (sheep, goats, llamas).
-
----
-
-#### 2) Livestock Model_Maps.R
-
-**Purpose:** Creates spatial maps and visualizations of the study area and predicted livestock distribution.
-
-**Key features:**
-- Study area map with *puestos* and *corrales* locations
-- Spatial distribution map of estimated livestock based on linear models
-- Inset maps showing regional context (provinces, Argentina)
-
----
-
-#### 3) Environmental_variables_graphs.R
-
-**Purpose:** Analyzes environmental predictors of *puestos* occurrence using correlation analysis and Random Forest models.
-
-**Key analyses:**
-- Pearson correlation matrix among environmental variables
-- Random Forest classification model (presence/absence of *puestos*)
-- Variable importance ranking based on Mean Decrease Gini
-- Combined visualization of correlation and variable importance
-
-**Environmental variables analyzed:**
-- NDVI (Normalized Difference Vegetation Index)
-- Precipitation (Derived from TerraClimate)
-- Cost distance (to roads/settlements)
-- DEM (Digital Elevation Model)
-- Slope (Based on DEM)
-- LST (Land Surface Temperature derived from Landsat)
-- NBR (Normalized Burn Ratio derived from Landsat)
-- NDSI (Normalized Difference Snow Index derived from Landsat)
-- NDWI (Normalized Difference Water Index derived from Landsat)
-
-**Main findings:** The most important variables that area correlated with *puestos* presence are vegetation indices (NDVI), precipitation, and cost distance.
-
----
-
-#### GEE extract environmental variables data/Extract values.js
-
-**Purpose:** Google Earth Engine script to extract environmental variable values at *puestos* locations and pseudo-absence points.
-
-**Key processes:**
-- Imports satellite imagery and environmental layers from Google Earth Engine
-- Filters *puestos* database to include only corrales and puestos (categories 1-4)
-- Generates 15,780 pseudo-absence points randomly within the study area
-- Samples environmental covariates at both presence (puestos) and pseudo-absence locations
-- Exports data as CSV for Random Forest analysis in R
-
-
-## Workflow
-
-1. **Data Extraction (GEE):** Run `Extract values.js` in Google Earth Engine to extract environmental variables
-2. **Statistical Analysis:** Execute `1) Puestos_Livestock_Relationship.R` to validate the puestos-livestock relationship
-3. **Visualization:** Run `2) Livestock Model_Maps.R` to create spatial maps
-4. **Environmental Analysis:** Execute `3) Environmental_variables_graphs.R` to analyze environmental predictors
-
-## Key Findings
-
-- Strong positive correlation between *puestos* density and livestock counts at departmental level (p < 0.0001)
-- Environmental variables, particularly vegetation indices (NDVI), precipitation, and cost distance, are key predictors of *puestos* occurrence
-- *Puestos* can be used as reliable spatial proxies for mapping extensive livestock distribution in the Puna highlands
-
-## Citation
-
-If you use this code or data, please cite:
-
-```
-Casagranda et al. (2025). High-altitude pastoralism in the Argentine Puna: mapping livestock settlements as spatial proxies for extensive livestock use. In preparation.
+```r
+install.packages(c("sf", "terra", "dplyr", "tidyr", "purrr", "tibble", "ggplot2", "ggspatial", "ggrepel",
+                   "patchwork", "rnaturalearth", "rnaturalearthdata", "lmtest", "car", "randomForest", "pROC", "exactextractr", "corrplot"))
 ```
 
+```bash
+pip install -r requirements.txt
+```
 
+Run in this order. Script 04 needs 02; script 08 needs 01, 02 and 04.
+
+| Script | Output |
+|---|---|
+| `scripts/01_inventory_table1.R` | Table 1, Table S2, department overlap with the Puna |
+| `scripts/02_livestock_regressions.R` | Table S6, Fig. S1 |
+| `scripts/03_grid_5km.R` | Fig. 5, rasters in `Grid_5km/` |
+| `scripts/04_population.R` | Table S4, Figs. S3 and S4 |
+| `scripts/05_random_forest.py` | Tables S5b–c, Fig. S6, `RF_1km/rf_sdm_probability_1km.tif` |
+| `scripts/05b_rf_importance_figures.R` | Table S5a, Figs. S5a and S5b–c |
+| `scripts/07_senasa_validation.py` | Tables S3a–b (needs restricted data) |
+| `scripts/08_main_figures.R` | Figs. 1, 3 and 4 |
+| `scripts/09_imagery_figure.py` | Table S1, Fig. S2 |
+| `Imagery availability/06_sensor_breakdown.py` | Fig. S7 (needs the imagery footprints, see below) |
+
+Each script takes from a few seconds to about two minutes. `scripts/00_setup.R` is loaded by the R scripts. Figure 2 is a set of imagery examples and is not generated by code.
+
+## Repository structure
+
+| Folder | Content |
+|---|---|
+| `Puestos Database/` | Inventory of mapped features. The `REVISADO` layer is the one used; categories 1–4 are pastoral infrastructure |
+| `Livestock Census/`, `Census radios/` | 2018 agricultural census and 2022 population census (INDEC) |
+| `Departaments/`, `Provinces/`, `Subwatersheds/`, `Study area/`, `DEM/` | Base layers |
+| `Environmental_Variables.csv` | Predictors at presence and background points, exported with the Earth Engine script in `GEE extract enviromental variables data/` |
+| `RF_1km/` | 1 km predictors and predicted probability |
+| `Grid_5km/` | Feature counts and estimated small-livestock density on the 5 × 5 km grid |
+| `GPW/` | Global Pasture Watch layers clipped to the Puna (exploratory comparison) |
+| `Imagery availability/` | Audit of sub-meter imagery: scripts and coverage table |
+| `figures/`, `tables/` | Outputs, main and supplementary |
+| `exploratory/` | Additional analyses |
+| `legacy_2025/` | Scripts and figures of the previous version. Run them from the repository root |
+
+## Notes on interpretation
+
+- The 5 × 5 km livestock surface applies a regression fitted with 11 departments (heads km⁻² = 1.22 + 29.31 × features km⁻²). It is a first-order disaggregation, not a set of locally validated densities. The regional total matches the census (−0.1%), but individual departments deviate from −33% to +107% (`tables/supplementary/grid_5km_mass_check_11depts.csv`).
+- `Livestock estimated/Ganado_estimado_5km.tif` is the surface of the previous version. Use `Grid_5km/` instead.
+
+## Data that are not included
+
+- **SENASA–RENSPA camelid records (2016).** The original file contains personal data and cannot be redistributed. Only the aggregated tables are provided. With authorized access: `SENASA_XLSX=/path/to/file.xlsx python scripts/07_senasa_validation.py`.
+- **Imagery footprints.** They can be rebuilt with the scripts in `Imagery availability/`; the Earth Engine step needs `EE_PROJECT` set to your own project. If they are stored elsewhere, set `FOOTPRINTS_DIR`.
+
+## Third-party data
+
+Global Pasture Watch GLD-1km (sheep and goats, 2018), Parente et al. 2026, CC BY 4.0: [10.5281/zenodo.17490692](https://doi.org/10.5281/zenodo.17490692) and [10.5281/zenodo.17490112](https://doi.org/10.5281/zenodo.17490112). The files in `GPW/` were clipped to the study area.

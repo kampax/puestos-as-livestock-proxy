@@ -1,0 +1,12 @@
+"category","label","criteria","included","n","pct_of_pastoral","pct_of_all"
+1,"Active corral","Circular or rectangular stone enclosure with visible traces of feces (dark manure) and intact walls","Yes",8850,50.6524725274725,42.4155283968368
+2,"Inactive corral","Stone enclosure without visible traces of feces or with collapsed walls","Yes",5962,34.1231684981685,28.574167265756
+3,"Active dwelling (residential puesto)","One or more dwellings with associated corrals showing visible traces of feces","Yes",2387,13.661858974359,11.4402108794632
+4,"Inactive dwelling (residential puesto)","Dwelling or dwelling ruins whose associated corrals show no visible traces of feces","Yes",273,1.5625,1.30841121495327
+5,"Small village","Clustered dwellings occupying 1–2 grid cells (500 × 500 m)","No",89,NA,0.426551641504913
+6,"Large village","Clustered dwellings occupying > 2 grid cells","No",15,NA,0.0718907260963336
+7,"Civil works","Roads, railway, public or civil infrastructure","No",200,NA,0.958543014617781
+8,"Archaeological ruins","Diffuse stone ruins without recent use","No",88,NA,0.421758926431824
+9,"Crop plots","Agricultural plots or terraces","No",1845,NA,8.84255930984903
+10,"Peatland exclosures","Fenced or walled exclosures in peatlands","No",931,NA,4.46201773304577
+11,"Mining","Mining camps, pits and facilities","No",225,NA,1.078360891445

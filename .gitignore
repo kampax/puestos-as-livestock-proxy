@@ -1,1 +1,20 @@
 .Rproj.user
+.RData
+.Rhistory
+__pycache__/
+*.pyc
+scripts/cache/
+
+# Restricted or personal data: never commit
+restricted/
+restringido/
+*RENSPA*.xls*
+Existencias*Cam*
+
+# Large source rasters (download from Zenodo, see README)
+GPW/gpw_sheep_2018.tif
+GPW/gpw_goats_2018.tif
+
+# Text documents
+*.docx
+*.doc

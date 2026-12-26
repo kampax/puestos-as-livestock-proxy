@@ -1,0 +1,49 @@
+umbral,asignacion,analisis,n,pearson_r,R2,p,spearman_rho,p_spearman,pendiente,intercepto
+500,centroide,subcuenca-conteos,32,0.9111,0.83,4.498e-13,0.7903,7.469e-08,0.9827,222.1
+500,centroide,subcuenca-densidades,32,0.816,0.6659,1.257e-08,0.7092,5.523e-06,0.9665,0.06672
+500,centroide,departamento-conteos [todos],29,0.8844,0.7822,1.97e-10,0.8442,8.65e-09,1.046,207
+500,centroide,departamento-densidades [todos],29,0.6214,0.3862,0.0003208,0.5318,0.002985,0.934,0.08607
+500,centroide,departamento-conteos [con poblacion>0],20,0.87,0.7569,6.213e-07,0.8595,1.202e-06,0.9731,389.4
+500,centroide,departamento-densidades [con poblacion>0],20,0.7063,0.4988,0.0005005,0.8268,6.971e-06,1.035,0.1641
+500,centroide,departamento-conteos [>=50% en Puna],13,0.8365,0.6997,0.0003645,0.8022,0.0009688,0.9107,542.3
+500,centroide,departamento-densidades [>=50% en Puna],13,0.8504,0.7231,0.0002303,0.9341,2.999e-06,1.102,0.1002
+500,area,subcuenca-conteos,32,0.9099,0.828,5.397e-13,0.8452,1.156e-09,0.9512,264.6
+500,area,subcuenca-densidades,32,0.8508,0.7239,6.943e-10,0.796,5.132e-08,0.958,0.09213
+500,area,departamento-conteos [todos],29,0.8946,0.8002,6.077e-11,0.8976,4.161e-11,1.021,248.7
+500,area,departamento-densidades [todos],29,0.5015,0.2515,0.00558,0.5959,0.0006483,0.8112,0.2199
+500,area,departamento-conteos [con poblacion>0],28,0.8932,0.7978,1.629e-10,0.8934,1.582e-10,1.016,261.1
+500,area,departamento-densidades [con poblacion>0],28,0.4891,0.2393,0.008254,0.5676,0.001632,0.7871,0.2324
+500,area,departamento-conteos [>=50% en Puna],13,0.8521,0.726,0.0002169,0.8626,0.0001474,0.8845,583.4
+500,area,departamento-densidades [>=50% en Puna],13,0.8666,0.751,0.0001264,0.9176,9.906e-06,1.082,0.09718
+1000,centroide,subcuenca-conteos,32,0.8167,0.667,1.195e-08,0.8389,2.016e-09,2.406,317.4
+1000,centroide,subcuenca-densidades,32,0.7928,0.6286,6.329e-08,0.7538,6.324e-07,3.473,-0.05873
+1000,centroide,departamento-conteos [todos],29,0.8917,0.7951,8.565e-11,0.8906,9.786e-11,2.811,106.9
+1000,centroide,departamento-densidades [todos],29,0.7618,0.5803,1.584e-06,0.5562,0.00173,2.638,-0.00538
+1000,centroide,departamento-conteos [con poblacion>0],21,0.8754,0.7664,2.038e-07,0.8611,5.398e-07,2.771,196.6
+1000,centroide,departamento-densidades [con poblacion>0],21,0.8442,0.7127,1.5e-06,0.7295,0.0001749,3.022,0.04967
+1000,centroide,departamento-conteos [>=50% en Puna],13,0.8591,0.7381,0.0001682,0.8736,9.529e-05,2.86,-0.1379
+1000,centroide,departamento-densidades [>=50% en Puna],13,0.9292,0.8634,4.403e-06,0.9011,2.614e-05,3.384,-0.1926
+1000,area,subcuenca-conteos,32,0.8232,0.6777,7.289e-09,0.8625,2.218e-10,2.364,354.2
+1000,area,subcuenca-densidades,32,0.7995,0.6392,4.056e-08,0.7514,7.19e-07,3.444,-0.01433
+1000,area,departamento-conteos [todos],29,0.892,0.7956,8.315e-11,0.8902,1.028e-10,2.791,133.4
+1000,area,departamento-densidades [todos],29,0.7517,0.565,2.601e-06,0.5045,0.005256,2.493,0.1384
+1000,area,departamento-conteos [con poblacion>0],29,0.892,0.7956,8.315e-11,0.8902,1.028e-10,2.791,133.4
+1000,area,departamento-densidades [con poblacion>0],29,0.7517,0.565,2.601e-06,0.5045,0.005256,2.493,0.1384
+1000,area,departamento-conteos [>=50% en Puna],13,0.854,0.7293,0.0002027,0.8681,0.0001191,2.819,77.22
+1000,area,departamento-densidades [>=50% en Puna],13,0.9269,0.8591,5.229e-06,0.8956,3.481e-05,3.359,-0.1881
+2000,centroide,subcuenca-conteos,32,0.7213,0.5203,3.195e-06,0.8389,2.016e-09,3.487,306.8
+2000,centroide,subcuenca-densidades,32,0.742,0.5506,1.17e-06,0.7538,6.324e-07,6.775,-0.2935
+2000,centroide,departamento-conteos [todos],29,0.8617,0.7425,1.936e-09,0.8911,9.224e-11,4.675,-374.4
+2000,centroide,departamento-densidades [todos],29,0.7848,0.616,4.65e-07,0.5472,0.002128,5.037,-0.2809
+2000,centroide,departamento-conteos [con poblacion>0],21,0.8497,0.722,1.093e-06,0.8624,4.962e-07,4.757,-557.2
+2000,centroide,departamento-densidades [con poblacion>0],21,0.8582,0.7365,6.506e-07,0.71,0.0003113,5.873,-0.3004
+2000,centroide,departamento-conteos [>=50% en Puna],13,0.8383,0.7027,0.0003444,0.8791,7.545e-05,5.099,-1366
+2000,centroide,departamento-densidades [>=50% en Puna],13,0.894,0.7992,3.78e-05,0.8736,9.529e-05,6.479,-0.6777
+2000,area,subcuenca-conteos,32,0.7204,0.519,3.332e-06,0.8548,4.76e-10,3.445,348.4
+2000,area,subcuenca-densidades,32,0.7429,0.5518,1.122e-06,0.7318,1.944e-06,6.732,-0.2397
+2000,area,departamento-conteos [todos],29,0.8611,0.7415,2.041e-09,0.8812,2.806e-10,4.651,-340.8
+2000,area,departamento-densidades [todos],29,0.7746,0.5999,8.176e-07,0.4323,0.01917,4.841,-0.09908
+2000,area,departamento-conteos [con poblacion>0],29,0.8611,0.7415,2.041e-09,0.8812,2.806e-10,4.651,-340.8
+2000,area,departamento-densidades [con poblacion>0],29,0.7746,0.5999,8.176e-07,0.4323,0.01917,4.841,-0.09908
+2000,area,departamento-conteos [>=50% en Puna],13,0.8354,0.6978,0.0003778,0.8736,9.529e-05,5.058,-1289
+2000,area,departamento-densidades [>=50% en Puna],13,0.8925,0.7966,4.065e-05,0.8681,0.0001191,6.453,-0.6732

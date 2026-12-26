@@ -1,0 +1,5 @@
+Scheme,n,AUC,Accuracy,Sensitivity,Specificity,TSS,Kappa,Threshold
+"Out-of-bag (point level, ntree = 500)",33070,0.963534,0.901814,0.929402,0.871307,0.800709,0.802653,0.5
+Random 5-fold CV (point level),33070,0.961861,0.899577,0.926581,0.869715,0.796295,0.798171,0.5
+Random 5-fold CV (1 km thinned cells),13280,0.907878,0.839759,0.865813,0.813705,0.679518,0.679518,0.5
+Spatial-block 5-fold CV (50 x 50 km blocks),13280,0.888837,0.820858,0.828012,0.813705,0.641717,0.641717,0.5
