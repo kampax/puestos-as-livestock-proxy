@@ -31,12 +31,13 @@ sub_u <- subwatersheds |> select(Subcca, area_km2)
 dep_u <- st_intersection(departments |> filter(FNA %in% dept$FNA) |> select(FNA), study_union) |>
   mutate(area_km2 = as.numeric(st_area(geometry)) / 1e6)
 cnt_sub <- count_by_polygon(puestos, sub_u, "Subcca") |> select(Subcca, n_all)
-cnt_dep <- count_by_polygon(puestos, dep_u, "FNA") |> select(FNA, n_all)
+cnt_dep <- count_by_polygon(puestos, dep_u, "FNA") |> select(FNA, n_all, n_active)
 # Departamento completo: población ponderada de los radios que intersectan la Puna y superficie total
 dep_full <- departments |> filter(FNA %in% dept$FNA) |> select(FNA, area_km2)
 cnt_full <- count_by_polygon(puestos, dep_full, "FNA") |> select(FNA, n_all)
 
-fit_set <- function(scale, method, thr, excl_lq = FALSE) {
+# active = TRUE: solo estructuras activas (corrales y viviendas con señales visibles de uso; Figura 4b)
+fit_set <- function(scale, method, thr, excl_lq = FALSE, active = FALSE) {
   if (scale == "Sub-watersheds") {
     d <- sub_u |> st_drop_geometry() |> left_join(cnt_sub, by = "Subcca") |>
       left_join(pop_units(sub_u, "Subcca", thr, method), by = "Subcca")
@@ -47,11 +48,12 @@ fit_set <- function(scale, method, thr, excl_lq = FALSE) {
   } else {
     d <- dep_u |> st_drop_geometry() |> left_join(cnt_dep, by = "FNA") |>
       left_join(pop_units(dep_u, "FNA", thr, method), by = "FNA")
+    if (active) d <- d |> mutate(n_all = n_active)
   }
   d <- d |> mutate(n_all = tidyr::replace_na(n_all, 0), pop = tidyr::replace_na(pop, 0),
                    feat_km2 = n_all / area_km2, pop_km2 = pop / area_km2)
   mc <- lm(pop ~ n_all, d); md <- lm(pop_km2 ~ feat_km2, d); ma <- lm(pop ~ n_all + area_km2, d)
-  tibble(Scale = scale, Assignment = method,
+  tibble(Scale = scale, Structures = ifelse(active, "Active", "All"), Assignment = method,
          Threshold = ifelse(is.finite(thr), paste0("<= ", thr, " inh."), "All tracts"),
          Units = ifelse(excl_lq, "excl. Yavi–La Quiaca", "all"), n = nrow(d),
          R2_counts = summary(mc)$r.squared, p_counts = coef(summary(mc))[2, 4],
@@ -64,31 +66,32 @@ fit_set <- function(scale, method, thr, excl_lq = FALSE) {
          data = list(d))
 }
 set.seed(SEED)
-combos <- tibble::tribble(~scale, ~method, ~thr, ~excl,
-  "Sub-watersheds", "Areal weighting", 500, FALSE,
-  "Sub-watersheds", "Centroid", 500, FALSE,
-  "Sub-watersheds", "Areal weighting", 1000, FALSE,
-  "Sub-watersheds", "Areal weighting", 2000, FALSE,
-  "Sub-watersheds", "Areal weighting", Inf, FALSE,
-  "Sub-watersheds", "Areal weighting", 500, TRUE,
-  "Sub-watersheds", "Centroid", Inf, TRUE,
-  "Departments (11, whole department)", "Areal weighting", 500, FALSE,
-  "Departments (11, clipped to Puna)", "Areal weighting", 500, FALSE,
-  "Departments (11, clipped to Puna)", "Centroid", 500, FALSE,
-  "Departments (11, clipped to Puna)", "Areal weighting", Inf, FALSE)
-s4 <- purrr::pmap_dfr(combos, function(scale, method, thr, excl) fit_set(scale, method, thr, excl))
+combos <- tibble::tribble(~scale, ~method, ~thr, ~excl, ~active,
+  "Sub-watersheds", "Areal weighting", 500, FALSE, FALSE,
+  "Sub-watersheds", "Centroid", 500, FALSE, FALSE,
+  "Sub-watersheds", "Areal weighting", 1000, FALSE, FALSE,
+  "Sub-watersheds", "Areal weighting", 2000, FALSE, FALSE,
+  "Sub-watersheds", "Areal weighting", Inf, FALSE, FALSE,
+  "Sub-watersheds", "Areal weighting", 500, TRUE, FALSE,
+  "Sub-watersheds", "Centroid", Inf, TRUE, FALSE,
+  "Departments (11, whole department)", "Areal weighting", 500, FALSE, FALSE,
+  "Departments (11, clipped to Puna)", "Areal weighting", 500, FALSE, FALSE,
+  "Departments (11, clipped to Puna)", "Centroid", 500, FALSE, FALSE,
+  "Departments (11, clipped to Puna)", "Areal weighting", Inf, FALSE, FALSE,
+  "Departments (11, clipped to Puna)", "Areal weighting", 500, FALSE, TRUE)
+s4 <- purrr::pmap_dfr(combos, function(scale, method, thr, excl, active) fit_set(scale, method, thr, excl, active))
 
 # Población total departamental (dato del CNA/Censo 2022 por departamento completo; Fig. S4)
 mt <- lm(pop_2022 ~ n_all, dept); mtd <- lm(pop_2022_km2 ~ I(n_all / area_km2), dept)
-s4 <- bind_rows(tibble(Scale = "Departments (11, whole department)", Assignment = "Census table total",
+s4 <- bind_rows(tibble(Scale = "Departments (11, whole department)", Structures = "All", Assignment = "Census table total",
                        Threshold = "Total population", Units = "all", n = 11,
                        R2_counts = summary(mt)$r.squared, p_counts = coef(summary(mt))[2, 4],
                        R2_density = summary(mtd)$r.squared, p_density = coef(summary(mtd))[2, 4]), s4)
 write.csv(s4 |> select(-data), file.path(TAB_SUP, "Table_S4_population_models.csv"), row.names = FALSE)
-print(s4 |> select(Scale, Assignment, Threshold, Units, n, R2_counts, p_counts, R2_density, p_density, R2_area_adj, p_area) |> as.data.frame(), digits = 3)
+print(s4 |> select(Scale, Structures, Assignment, Threshold, Units, n, R2_counts, p_counts, R2_density, p_density, R2_area_adj, p_area) |> as.data.frame(), digits = 3)
 main <- s4 |> filter(Scale == "Sub-watersheds", Assignment == "Areal weighting", Threshold == "<= 500 inh.", Units == "all")
 print(main |> select(SW_W, SW_p, BP, BP_p, DW, DW_p))
-dep_main <- s4 |> filter(Scale == "Departments (11, clipped to Puna)", Assignment == "Areal weighting", Threshold == "<= 500 inh.")
+dep_main <- s4 |> filter(Scale == "Departments (11, clipped to Puna)", Structures == "Active", Assignment == "Areal weighting", Threshold == "<= 500 inh.")
 print(dep_main |> select(SW_W, SW_p, BP, BP_p, DW, DW_p))
 saveRDS(list(s4 = s4, sub_main = main$data[[1]], dep_main = dep_main$data[[1]]), file.path(CACHE, "population_models.rds"))
 write.csv(main$data[[1]], file.path(TAB_SUP, "subwatershed_data_32.csv"), row.names = FALSE)

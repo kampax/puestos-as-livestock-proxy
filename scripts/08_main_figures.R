@@ -5,7 +5,7 @@
 #   Figura 3: a) infraestructura pastoril mapeada (activa / inactiva; viviendas / corrales);
 #             b) departamentos con el código de la Tabla 1.
 #   Figura 4: a) densidad de infraestructura vs. densidad de ganado menor (CNA 2018, n = 11)
-#             con IC 95 %, ecuación, R² y Q² LOOCV; b) densidad de infraestructura vs.
+#             con IC 95 %, ecuación, R² y Q² LOOCV; b) densidad de infraestructura ACTIVA vs.
 #             población rural (radios ≤ 500 hab., ponderación areal) por departamento recortado a la Puna (n = 11).
 # Terminología: "mapped pastoral infrastructure" / "mapped infrastructure features".
 # =============================================================================
@@ -103,7 +103,7 @@ f4b <- ggplot(dep11, aes(feat_km2, pop_km2)) +
   geom_point(size = 2.5, colour = "#6a51a3") +
   ggrepel::geom_text_repel(aes(label = tools::toTitleCase(tolower(FNA))), size = 2.6, min.segment.length = 0, seed = 1, box.padding = .4) +
   annotate("text", x = -Inf, y = Inf, hjust = -.05, vjust = 1.15, size = 3, label = lab_b) +
-  labs(title = "b) Rural population (Census 2022, radios ≤ 500 inh.)", x = expression("Mapped infrastructure features km"^-2),
+  labs(title = "b) Rural population (Census 2022, radios ≤ 500 inh.)", x = expression("Active mapped infrastructure features km"^-2),
        y = expression("Rural inhabitants km"^-2)) + theme_classic(10)
 save_fig(f4a + f4b, file.path(FIG_MAIN, "Figure_4_regressions"), 11, 4.8)
 cat("Fig 4 a:", lab_a, "\nFig 4 b:", lab_b, "\n")
