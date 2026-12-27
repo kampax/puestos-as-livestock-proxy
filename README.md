@@ -47,7 +47,7 @@ Each script takes from a few seconds to about two minutes. `scripts/00_setup.R` 
 | `Departaments/`, `Provinces/`, `Subwatersheds/`, `Study area/`, `DEM/` | Base layers |
 | `Environmental_Variables.csv` | Predictors at presence and background points, exported with the Earth Engine script in `GEE extract enviromental variables data/` |
 | `RF_1km/` | 1 km predictors and predicted probability |
-| `Grid_5km/` | Feature counts and estimated small-livestock density on the 5 × 5 km grid |
+| `Grid_5km/` | Feature counts (all and active) and small-livestock density estimated from active features on the 5 × 5 km grid |
 | `GPW/` | Global Pasture Watch layers clipped to the Puna (exploratory comparison) |
 | `Imagery availability/` | Audit of sub-meter imagery: scripts and coverage table |
 | `figures/`, `tables/` | Outputs, main and supplementary |
@@ -56,7 +56,7 @@ Each script takes from a few seconds to about two minutes. `scripts/00_setup.R` 
 
 ## Notes on interpretation
 
-- The 5 × 5 km livestock surface applies a regression fitted with 11 departments (heads km⁻² = 1.22 + 29.31 × features km⁻²). It is a first-order disaggregation, not a set of locally validated densities. The regional total matches the census (−0.1%), but individual departments deviate from −33% to +107% (`tables/supplementary/grid_5km_mass_check_11depts.csv`).
+- The 5 × 5 km livestock surface applies a regression fitted with 11 departments (heads km⁻² = 2.70 + 34.11 × active features km⁻²). It is a first-order disaggregation, not a set of locally validated densities. Only active features (visible signs of use) are used. Summed over the 11 departments it is 14.5% below the census, and individual departments deviate from −42% to +9% (`tables/supplementary/grid_5km_mass_check_11depts.csv`).
 - `Livestock estimated/Ganado_estimado_5km.tif` is the surface of the previous version. Use `Grid_5km/` instead.
 
 ## Data that are not included

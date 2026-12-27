@@ -4,7 +4,7 @@
 #             barra de escala y norte (Specific Issue 4).
 #   Figura 3: a) infraestructura pastoril mapeada (activa / inactiva; viviendas / corrales);
 #             b) departamentos con el código de la Tabla 1.
-#   Figura 4: a) densidad de infraestructura vs. densidad de ganado menor (CNA 2018, n = 11)
+#   Figura 4: a) densidad de infraestructura ACTIVA vs. densidad de ganado menor (CNA 2018, n = 11)
 #             con IC 95 %, ecuación, R² y Q² LOOCV; b) densidad de infraestructura ACTIVA vs.
 #             población rural (radios ≤ 500 hab., ponderación areal) por departamento recortado a la Puna (n = 11).
 # Terminología: "mapped pastoral infrastructure" / "mapped infrastructure features".
@@ -84,7 +84,7 @@ save_fig(f3a + f3b, file.path(FIG_MAIN, "Figure_3_mapped_infrastructure_departme
 q2 <- function(d, f) { m <- lm(f, d); y <- model.response(model.frame(f, d))
   pr <- sapply(seq_len(nrow(d)), function(i) predict(lm(f, d[-i, ]), d[i, , drop = FALSE]))
   1 - sum((y - pr)^2) / sum((y - mean(y))^2) }
-dept <- dept |> mutate(feat_km2 = n_all / area_km2)
+dept <- dept |> mutate(feat_km2 = n_active / area_km2)
 ma <- lm(livestock_km2 ~ feat_km2, dept)
 lab_a <- sprintf("y = %.2f + %.2f x\nR² = %.3f, p < 0.0001\nQ² (LOOCV) = %.3f\nn = 11 departments",
                  coef(ma)[1], coef(ma)[2], summary(ma)$r.squared, q2(dept, livestock_km2 ~ feat_km2))
@@ -93,7 +93,7 @@ f4a <- ggplot(dept, aes(feat_km2, livestock_km2)) +
   geom_point(size = 2.5, colour = "#1d3557") +
   ggrepel::geom_text_repel(aes(label = tools::toTitleCase(tolower(FNA))), size = 2.6, min.segment.length = 0, seed = 1, box.padding = .4) +
   annotate("text", x = -Inf, y = Inf, hjust = -.05, vjust = 1.15, size = 3, label = lab_a) +
-  labs(title = "a) Small livestock (CNA 2018)", x = expression("Mapped infrastructure features km"^-2),
+  labs(title = "a) Small livestock (CNA 2018)", x = expression("Active mapped infrastructure features km"^-2),
        y = expression("Sheep + goats + llamas (heads km"^-2*")")) + theme_classic(10)
 mb <- lm(pop_km2 ~ feat_km2, dep11); mbc <- lm(pop ~ n_all, dep11)
 lab_b <- sprintf("y = %.2f + %.2f x\nR² = %.3f, p = %.4f\nQ² (LOOCV) = %.3f\nn = 11 departments",

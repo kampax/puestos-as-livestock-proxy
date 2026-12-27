@@ -43,33 +43,34 @@ battery <- purrr::pmap_dfr(grid, function(group, status, scale) {
   eval_lm(f, dept, paste(scale, group, status, sep = " | "), group, status, scale)
 })
 
+# Análisis de sensibilidad del modelo principal (estructuras activas)
 extra <- bind_rows(
-  eval_lm(sheep_goat_llama ~ n_all + area_km2, dept, "Counts + area covariate", "All", "All", "Counts+area"),
-  eval_lm(livestock_eq_km2 ~ n_all_km2, dept, "Livestock units (cattle eq.) km-2", "All", "All", "LU density"),
-  eval_lm(llamas_km2 ~ n_all_km2, dept, "Llamas km-2", "All", "All", "Species density"),
-  eval_lm(ovinos_km2 ~ n_all_km2, dept, "Sheep km-2", "All", "All", "Species density"),
-  eval_lm(caprinos_km2 ~ n_all_km2, dept, "Goats km-2", "All", "All", "Species density"),
-  eval_lm(livestock_km2 ~ n_all_km2, dept |> filter(pct_in_puna >= 90), "Density, departments >= 90% in Puna", "All", "All", "Density (overlap)"),
-  eval_lm(livestock_km2 ~ n_all_km2, dept |> filter(pct_in_puna >= 98), "Density, departments >= 98% in Puna", "All", "All", "Density (overlap)")
+  eval_lm(sheep_goat_llama ~ n_active + area_km2, dept, "Counts + area covariate", "All", "Active", "Counts+area"),
+  eval_lm(livestock_eq_km2 ~ n_active_km2, dept, "Livestock units (cattle eq.) km-2", "All", "Active", "LU density"),
+  eval_lm(llamas_km2 ~ n_active_km2, dept, "Llamas km-2", "All", "Active", "Species density"),
+  eval_lm(ovinos_km2 ~ n_active_km2, dept, "Sheep km-2", "All", "Active", "Species density"),
+  eval_lm(caprinos_km2 ~ n_active_km2, dept, "Goats km-2", "All", "Active", "Species density"),
+  eval_lm(livestock_km2 ~ n_active_km2, dept |> filter(pct_in_puna >= 90), "Density, departments >= 90% in Puna", "All", "Active", "Density (overlap)"),
+  eval_lm(livestock_km2 ~ n_active_km2, dept |> filter(pct_in_puna >= 98), "Density, departments >= 98% in Puna", "All", "Active", "Density (overlap)")
 )
-area_p <- coef(summary(lm(sheep_goat_llama ~ n_all + area_km2, dept)))["area_km2", 4]
+area_p <- coef(summary(lm(sheep_goat_llama ~ n_active + area_km2, dept)))["area_km2", 4]
 extra$Note <- ""; extra$Note[1] <- sprintf("area p = %.3f", area_p)
 extra$n_overlap <- NA
 
-# Bootstrap (B = 1000) de R² y pendiente para conteos y densidades (todas las estructuras)
+# Bootstrap (B = 1000) de R² y pendiente para conteos y densidades: estructuras activas (modelo principal) y todas
 boot_fun <- function(f) {
   set.seed(SEED)
   b <- replicate(1000, { i <- sample(nrow(dept), replace = TRUE); m <- lm(f, dept[i, ]); c(coef(m)[2], summary(m)$r.squared) })
   c(R2_boot_low = quantile(b[2, ], .025), R2_boot_high = quantile(b[2, ], .975),
     Slope_boot_low = quantile(b[1, ], .025), Slope_boot_high = quantile(b[1, ], .975))
 }
-bc <- boot_fun(sheep_goat_llama ~ n_all); bd <- boot_fun(livestock_km2 ~ n_all_km2)
+bc <- boot_fun(sheep_goat_llama ~ n_active); bd <- boot_fun(livestock_km2 ~ n_active_km2)
+bc_all <- boot_fun(sheep_goat_llama ~ n_all); bd_all <- boot_fun(livestock_km2 ~ n_all_km2)
 
 s3 <- bind_rows(battery, extra) |>
   mutate(R2_boot_low = NA_real_, R2_boot_high = NA_real_)
-i_c <- which(s3$Model == "Counts | All | All"); i_d <- which(s3$Model == "Density | All | All")
-s3$R2_boot_low[i_c] <- bc[1]; s3$R2_boot_high[i_c] <- bc[2]
-s3$R2_boot_low[i_d] <- bd[1]; s3$R2_boot_high[i_d] <- bd[2]
+boots <- list("Counts | All | Active" = bc, "Density | All | Active" = bd, "Counts | All | All" = bc_all, "Density | All | All" = bd_all)
+for (m in names(boots)) { i <- which(s3$Model == m); s3$R2_boot_low[i] <- boots[[m]][1]; s3$R2_boot_high[i] <- boots[[m]][2] }
 write.csv(s3, file.path(TAB_SUP, "Table_S6_departmental_models.csv"), row.names = FALSE)
 
 dept_out <- dept |> select(FNA, provincia, area_km2, area_in_km2, pct_in_puna, ovinos, caprinos, llamas,
