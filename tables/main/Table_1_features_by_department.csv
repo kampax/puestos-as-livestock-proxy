@@ -1,22 +1,22 @@
 "Province","Department","Code","Mapped features","% active","Dwellings","Corrals","% area in Puna","Small livestock 2018"
-"Catamarca","Antofagasta De La Sierra",1,718,31.2,95,623,100,12404
-"Catamarca","Santa Maria*",12,287,30.3,33,254,26.1,NA
-"Catamarca","Belen*",13,243,36.6,32,211,48.5,NA
-"Catamarca","Tinogasta*",14,94,38.3,14,80,58.8,NA
-"Jujuy","Cochinoca",2,4055,65.5,726,3329,100,96298
-"Jujuy","Humahuaca",3,864,58,69,795,83.7,37794
-"Jujuy","Rinconada",4,1824,75.5,366,1458,100,71105
-"Jujuy","Santa Catalina",5,1729,73.3,319,1410,100,77457
-"Jujuy","Susques",6,897,57.3,115,782,100,42890
-"Jujuy","Tumbaya",7,475,58.5,30,445,65.1,16744
-"Jujuy","Yavi",8,3408,85.3,665,2743,98.8,96082
+"Catamarca","Antofagasta De La Sierra",1,710,33,95,615,100,12404
+"Catamarca","Santa Maria*",12,287,29.6,33,254,26.1,NA
+"Catamarca","Belen*",13,240,35,32,208,48.5,NA
+"Catamarca","Tinogasta*",14,91,30.8,15,76,58.8,NA
+"Jujuy","Cochinoca",2,4048,66.5,730,3318,100,96298
+"Jujuy","Humahuaca",3,864,59.6,69,795,83.7,37794
+"Jujuy","Rinconada",4,1820,77.1,367,1453,100,71105
+"Jujuy","Santa Catalina",5,1721,73.6,323,1398,100,77457
+"Jujuy","Susques",6,888,62.8,115,773,100,42890
+"Jujuy","Tumbaya",7,473,67,33,440,65.1,16744
+"Jujuy","Yavi",8,3400,86.3,664,2736,98.8,96082
 "Jujuy","Tilcara*",16,21,52.4,0,21,5.1,NA
-"Salta","La Poma",9,552,58.7,75,477,93.1,20155
-"Salta","Los Andes",10,898,33.9,58,840,100,23838
-"Salta","Rosario De Lerma",11,712,51.7,34,678,50.3,17271
-"Salta","Iruya*",15,60,56.7,5,55,3.3,NA
-"Salta","San Carlos*",17,407,48.2,8,399,35.9,NA
-"Salta","Cachi*",18,94,27.7,6,88,39.7,NA
+"Salta","La Poma",9,545,58.9,74,471,93.1,20155
+"Salta","Los Andes",10,893,35.1,58,835,100,23838
+"Salta","Rosario De Lerma",11,707,52.9,34,673,50.3,17271
+"Salta","Iruya*",15,60,58.3,5,55,3.3,NA
+"Salta","San Carlos*",17,407,48.4,8,399,35.9,NA
+"Salta","Cachi*",18,94,26.6,6,88,39.7,NA
 "Salta","Molinos*",19,63,25.4,1,62,49.1,NA
-"Salta","Oran*",20,45,46.7,9,36,0.9,NA
+"Salta","Oran*",20,45,48.9,9,36,0.9,NA
 "Salta","Cafayate*",21,26,3.8,0,26,12.5,NA

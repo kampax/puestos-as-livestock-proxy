@@ -1,14 +1,14 @@
 "metric","value"
 "cells inside study area",6181
-"cells with >= 1 active feature",1317
-"pct cells empty",78.6927681604918
+"cells with >= 1 active feature",1325
+"pct cells empty",78.563339265491
 "median active features per occupied cell",4
-"max active features per cell",80
-"p95 heads km-2 (occupied)",40.9008350876682
-"max heads km-2",111.843532773417
-"sum heads, 11 census depts (density model)",437860.381835938
-"sum heads, 11 depts (count slope only)",333071.17578125
+"max active features per cell",82
+"p95 heads km-2 (occupied)",41.9150090966983
+"max heads km-2",113.704409332826
+"sum heads, 11 census depts (density model)",441340.157226562
+"sum heads, 11 depts (count slope only)",337521.796386719
 "census 2018 small livestock, 11 depts",512038
-"sum heads whole Puna (density model)",472188.925086045
-"density model intercept a",2.7009209491884
-"density model slope b",34.1070661950713
+"sum heads whole Puna (density model)",474406.614453806
+"density model intercept a",2.63401651466584
+"density model slope b",33.8629246396831

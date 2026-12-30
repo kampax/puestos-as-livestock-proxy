@@ -1,7 +1,7 @@
 "Comparison","Unit","n","R2_counts","R2_densities","p_densities"
 "GLD-1km (sheep + goats) vs. census small livestock (incl. llamas)","Departments",11,0.578097997452455,0.721792879425634,0.000931074951264593
-"Mapped infrastructure vs. census small livestock (incl. llamas)","Departments",11,0.843990109340072,0.902303211295612,7.680203139182e-06
+"Mapped infrastructure vs. census small livestock (incl. llamas)","Departments",11,0.843964466600495,0.901812266486349,7.8571354513495e-06
 "GLD-1km (sheep + goats) vs. census sheep + goats only","Departments",11,0.729278039474018,0.825117906764139,0.000109349280830681
-"Mapped infrastructure vs. census sheep + goats only","Departments",11,0.764484179138941,0.81724049031241,0.000133837385828576
-"GLD-1km (sheep + goats) vs. mapped pastoral infrastructure","Departments",11,0.490867650373016,0.657854393598886,0.00244815462534701
-"GLD-1km (sheep + goats) vs. mapped pastoral infrastructure (rho = 0.44)","5 x 5 km grid",6180,NA,0.19280695887312,1.03958586570103e-289
+"Mapped infrastructure vs. census sheep + goats only","Departments",11,0.76493322069148,0.816833817523342,0.000135209490664976
+"GLD-1km (sheep + goats) vs. mapped pastoral infrastructure","Departments",11,0.492118232559962,0.658333446639394,0.00243208869130728
+"GLD-1km (sheep + goats) vs. mapped pastoral infrastructure (rho = 0.44)","5 x 5 km grid",6180,NA,0.194881107384402,3.65526324298344e-293

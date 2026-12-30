@@ -53,7 +53,7 @@ study_geom = study.union_all()
 sg = sg[sg.within(study_geom)].copy()
 sg["xy"] = sg.geometry.x.round(1).astype(str) + "_" + sg.geometry.y.round(1).astype(str)
 
-pu = gpd.read_file(os.path.join(ROOT, "Puestos Database/Maps_of_corrals_and_cattleRanches_in_the_ArgentinePuna_REVISADO_EPSG32719.shp")).to_crs(CRS)
+pu = gpd.read_file(os.path.join(ROOT, "Puestos Database/Maps_of_corrals_and_cattleRanches_in_the_ArgentinePuna_REVISADO_v2_EPSG32719.shp")).to_crs(CRS)
 pu = pu[~pu.geometry.is_empty & pu.geometry.notna()].copy()
 pu["geometry"] = pu.geometry.representative_point()
 pu["category"] = pd.to_numeric(pu["category"], errors="coerce")

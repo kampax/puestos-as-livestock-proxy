@@ -25,12 +25,18 @@ LABEL = {"Vegas": "Peatlands"}
 
 study = gpd.read_file(ROOT / "Study area/StudyArea_edited.shp").to_crs(CRS).union_all()
 shapely.prepare(study)
-pts = gpd.read_file(next((ROOT / "Puestos Database").glob("*REVISADO*.shp"))).to_crs(CRS)
+pts = gpd.read_file(ROOT / "Puestos Database/Maps_of_corrals_and_cattleRanches_in_the_ArgentinePuna_REVISADO_v2_EPSG32719.shp").to_crs(CRS)
+category = pts.category.values
 pts = pts[pts.category <= 4].copy()
 pts.geometry = pts.representative_point()
 pts = pts[shapely.contains(study, pts.geometry)]
 
+# Presences: the second field of system:index is the (hexadecimal) row of the inventory layer.
+# Points that version 2 of the layer no longer classifies as corral or dwelling are dropped.
 env = pd.read_csv(ROOT / "Environmental_Variables.csv")
+row = env["system:index"].str.split("_").str[1].where(env.presence == 1, "0").map(lambda s: int(s, 16))
+env = env[(env.presence == 0) | (category[row] <= 4)]
+print(f"Points: {(env.presence == 1).sum()} presences + {(env.presence == 0).sum()} background")
 
 # --- 1 km cells -------------------------------------------------------------------------
 with rio.open(ROOT / "RF_1km/predictors_1km.tif") as src:   # bands follow COLS

@@ -15,7 +15,7 @@ cat_def <- tibble::tribble(
   4, "Inactive dwelling (residential puesto)", "Dwelling or dwelling ruins whose associated corrals show no visible traces of feces", "Yes",
   5, "Small village", "Clustered dwellings occupying 1–2 grid cells (500 × 500 m)", "No",
   6, "Large village", "Clustered dwellings occupying > 2 grid cells", "No",
-  7, "Civil works", "Roads, railway, public or civil infrastructure", "No",
+  7, "Civil works and other structures", "Roads, railway, public or civil infrastructure, and other structures not identified as corrals or dwellings", "No",
   8, "Archaeological ruins", "Diffuse stone ruins without recent use", "No",
   9, "Crop plots", "Agricultural plots or terraces", "No",
   10, "Peatland exclosures", "Fenced or walled exclosures in peatlands", "No",

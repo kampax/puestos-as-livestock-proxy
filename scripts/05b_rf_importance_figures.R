@@ -6,10 +6,8 @@
 source(file.path(dirname(sub("^--file=", "", grep("^--file=", commandArgs(FALSE), value = TRUE))), "00_setup.R"))
 suppressPackageStartupMessages(library(corrplot))
 
-env_df <- read.csv(file.path(CAPAS, "Environmental_Variables.csv")) |>
-  select(-any_of(c("system.index", ".geo"))) |>
-  mutate(presence = factor(presence, levels = c(0, 1), labels = c("Absence", "Presence"))) |>
-  tidyr::drop_na()
+env_df <- read_environment() |>
+  mutate(presence = factor(presence, levels = c(0, 1), labels = c("Absence", "Presence")))
 all_pred <- c("NDVI", "Precipitation", "Cost_distance", "DEM", "Slope", "LST", "NBR", "NDSI", "NDWI", "Vegas")
 sel_pred <- c("NDVI", "Precipitation", "Cost_distance", "LST", "Slope", "DEM", "NBR", "Vegas")
 rf_formula <- reformulate(sel_pred, "presence")

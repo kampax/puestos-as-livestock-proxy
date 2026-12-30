@@ -12,7 +12,7 @@ CRS = 32719
 rad = gpd.read_file(B/'Census radios/join_todos.shp').to_crs(CRS)
 dep = gpd.read_file(B/'Departaments/departamentos_puna_32719.shp').to_crs(CRS)[['FNA','geometry']]
 sub = gpd.read_file(B/'Subwatersheds/Subcuencas_Puna_Argentina_32719.shp').to_crs(CRS)
-pts = gpd.read_file(B/'Puestos Database/Maps_of_corrals_and_cattleRanches_in_the_ArgentinePuna_REVISADO_EPSG32719.shp').to_crs(CRS)
+pts = gpd.read_file(B/'Puestos Database/Maps_of_corrals_and_cattleRanches_in_the_ArgentinePuna_REVISADO_v2_EPSG32719.shp').to_crs(CRS)
 pts = pts[pts.category < 5]
 puna = sub.union_all()
 dep_puna = dep.copy(); dep_puna['geometry'] = dep.geometry.intersection(puna)

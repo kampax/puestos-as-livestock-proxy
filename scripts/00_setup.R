@@ -67,7 +67,7 @@ subwatersheds <- read_layer("Subwatersheds/Subcuencas_Puna_Argentina_32719.shp")
   mutate(area_km2 = as.numeric(st_area(geometry)) / 1e6)
 
 puestos_raw <- st_read(file.path(CAPAS,
-  "Puestos Database/Maps_of_corrals_and_cattleRanches_in_the_ArgentinePuna_REVISADO_EPSG32719.shp"),
+  "Puestos Database/Maps_of_corrals_and_cattleRanches_in_the_ArgentinePuna_REVISADO_v2_EPSG32719.shp"),
   quiet = TRUE) |> st_transform(TARGET_CRS)
 
 # Estructuras pastoriles (categorías 1–4); 5–11 son rasgos no pastoriles excluidos
@@ -94,6 +94,17 @@ census_2018 <- census_all |>
 
 census_radios <- read_layer("Census radios/join_todos.shp") |>
   mutate(P_TOTAL = as.numeric(P_TOTAL))
+
+# Presencias y puntos de fondo con variables ambientales. En las presencias, el segundo
+# campo de system:index es (en hexadecimal) la fila de la capa de estructuras, y permite
+# descartar los puntos que la versión 2 ya no clasifica como corral o vivienda.
+read_environment <- function() {
+  e <- read.csv(file.path(CAPAS, "Environmental_Variables.csv"))
+  row <- rep(NA_integer_, nrow(e)); i <- e$presence == 1
+  row[i] <- strtoi(sub("^0+(?=.)", "", sapply(strsplit(e$system.index[i], "_"), `[`, 2), perl = TRUE), 16L) + 1L
+  keep <- !i | puestos_raw$category[row] %in% 1:4
+  e[keep, ] |> select(-any_of(c("system.index", ".geo"))) |> tidyr::drop_na()
+}
 
 # --- Utilidades -------------------------------------------------------------------
 fmt_p <- function(p) ifelse(p < 0.0001, "< 0.0001", sprintf("%.4f", p))

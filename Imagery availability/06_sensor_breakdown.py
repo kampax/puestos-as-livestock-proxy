@@ -1,6 +1,7 @@
-"""Mapa de sensor (igual que 03_maps.py) + panel extra con el desglose de escenas de cada sensor.
+"""Figura S2: composicion por sensor del mosaico de alta resolucion de Esri World Imagery.
 
-Panel c: cada punto es una escena (poligono del mosaico Esri) recortada al area de estudio,
+Panel a: % del area de estudio cubierta por cada sensor.
+Panel b: cada punto es una escena (poligono del mosaico Esri) recortada al area de estudio,
 ubicada en su fecha de adquisicion; el tamanio es proporcional al area que aporta.
 Tambien guarda la tabla de desglose en sensor_breakdown_current_mosaic{suf}.csv.
 uso: python 06_sensor_breakdown.py [actual] [2025] [2021]
@@ -41,24 +42,20 @@ def figure(tag='actual'):
     order = list(sens.index)[::-1]  # de abajo hacia arriba
     ypos = {s: k for k, s in enumerate(order)}
 
-    fig = plt.figure(figsize=(18, 9))
-    gs = fig.add_gridspec(1, 4, width_ratios=[2.2, 0.5, 0.9, 1.6], wspace=0.06)  # col 1 = hueco para etiquetas
-    ax = fig.add_subplot(gs[0]); axb = fig.add_subplot(gs[2]); axc = fig.add_subplot(gs[3], sharey=axb)
+    fig = plt.figure(figsize=(9.2, 7.5))
+    gs = fig.add_gridspec(1, 2, width_ratios=[0.9, 1.6], wspace=0.06)
+    axb = fig.add_subplot(gs[0]); axc = fig.add_subplot(gs[1], sharey=axb)
 
-    # a) mapa
-    g.plot(ax=ax, color=g['sensor'].map(colors), lw=0.1, edgecolor='w', zorder=2)
-    m.base(ax, f'a) Sensor of the high-resolution image\ncurrent Esri World Imagery mosaic (2026)' if tag == 'actual' else f'a) Sensor of the high-resolution image\nEsri World Imagery, {label}')
-
-    # b) % del area por sensor
+    # a) % del area por sensor
     pct = sens / tot * 100
     axb.barh([ypos[s] for s in sens.index], pct.values, color=[colors[s] for s in sens.index], height=0.75)
     for s, v in pct.items(): axb.text(v + 0.4, ypos[s], f'{v:.1f}%', va='center', fontsize=7)
     axb.set_yticks(range(len(order))); axb.set_yticklabels([m.SENSOR_NAMES.get(s, s) for s in order], fontsize=7)
     axb.set_xlabel('% of study area'); axb.tick_params(axis='x', labelsize=7); axb.set_xlim(0, pct.max() * 1.22)
     axb.set_ylim(-0.6, len(order) - 0.4)
-    axb.set_title('b) Coverage by sensor', fontsize=11, loc='left')
+    axb.set_title('a) Coverage by sensor', fontsize=11, loc='left')
 
-    # c) desglose: escenas por fecha
+    # b) desglose: escenas por fecha
     rng = np.random.default_rng(0)
     smax = g['km2'].max()
     for s in order:
@@ -77,14 +74,16 @@ def figure(tag='actual'):
     x0, x1 = g['dt'].min(), g['dt'].max()
     axc.set_xlim(pd.Timestamp(x0.year, 1, 1) - pd.Timedelta(days=60), pd.Timestamp(x1.year + 1, 1, 1))
     axc.set_xlabel('Acquisition date')
-    axc.set_title('c) Scenes by sensor', fontsize=11, loc='left')
+    axc.set_title('b) Scenes by sensor', fontsize=11, loc='left')
     ref = [100, 500, 1000]
     hs = [Line2D([], [], ls='', marker='o', mfc='0.7', mec='k', mew=0.2,
                  markersize=np.sqrt(4 + 140 * np.sqrt(a / smax))) for a in ref]
     axc.legend(hs, [f'{a} km$^2$' for a in ref], title='Area within study area', fontsize=6.5, title_fontsize=7,
                loc='upper left', bbox_to_anchor=(0.0, -0.08), ncol=3, frameon=False)
 
-    fig.savefig(FIG / f'Figure_S7_current_mosaic_sensors{suf}.png', dpi=250, bbox_inches='tight'); plt.close(fig)
+    for e in ('png', 'pdf'):
+        fig.savefig(FIG / f'Figure_S2_current_mosaic_sensors{suf}.{e}', dpi=250, bbox_inches='tight')
+    plt.close(fig)
 
     # tabla de desglose
     g['year'] = g['dt'].dt.year
